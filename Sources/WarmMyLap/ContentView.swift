@@ -2,15 +2,20 @@ import SwiftUI
 
 struct ContentView: View {
     @ObservedObject private var warmer = ThreadWarmer.shared
-    @State private var threadCount = 4
+    private let maxThreads = ProcessInfo.processInfo.activeProcessorCount
+    @State private var threadCount: Int
+
+    init() {
+        _threadCount = State(initialValue: ProcessInfo.processInfo.activeProcessorCount)
+    }
 
     var body: some View {
         VStack {
             HStack {
                 Spacer()
                 Picker("", selection: $threadCount) {
-                    ForEach(1...11, id: \.self) { count in
-                        Text(count == 11 ? "11 🔥" : "\(count)").tag(count)
+                    ForEach(1...maxThreads, id: \.self) { count in
+                        Text(count == maxThreads ? "\(count) 🔥" : "\(count)").tag(count)
                     }
                 }
                 .pickerStyle(.menu)
