@@ -4,7 +4,9 @@ Warms your laptop by spinning up N `yes > /dev/null` threads to peg your CPU on 
 
 - One-button GUI — pick a thread count (1–11), hit warm
 - Follows system light/dark mode and accent color automatically
-- Coded with [Claude](https://claude.com)
+- Made for warming up your MacBook when you're cold with battery to burn
+- NOT recommended on hot days, outdoor use, or for use more than a minute
+- Coded with Claude
 
 ## Install
 
